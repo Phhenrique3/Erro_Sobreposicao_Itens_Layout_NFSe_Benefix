@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="logo_sisloc.jpg" type="image/svg+xml" />
+    <title>Problema Layout NFS-e - Benefix</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🧩 Problema de sobreposição de itens no Layout de NFS-e (Benefix)</h1>
+    </header>
+
+    <main>
+      <section class="contexto">
+        <h2>🧠 Contexto</h2>
+        <p>
+          Nos últimos tempos, alguns clientes da Benefix têm relatado um
+          problema visual no Layout da NFS-e, onde os itens da nota aparecem
+          sobrepostos (um em cima do outro) durante a impressão. Esse erro não
+          ocorre em todas as notas, mas quando aparece, gera retrabalho e
+          desgaste no atendimento.
+        </p>
+      </section>
+
+      <section class="causa">
+        <h2>⚙️ Causa</h2>
+        <p>
+          O problema está relacionado ao template de layout configurado no
+          arquivo de personalização da Benefix. Cada cliente possui um layout
+          diferente, e alguns modelos limitam a quantidade de itens exibidos
+          corretamente na impressão:
+        </p>
+        <ul>
+          <li>Alguns templates exibem até 5 itens sem erro;</li>
+          <li>Outros suportam até 14 itens;</li>
+          <li>
+            Quando a nota possui mais itens do que o layout suporta, os últimos
+            acabam sobrepondo os anteriores na impressão.
+          </li>
+        </ul>
+      </section>
+
+      <section class="detalhes">
+        <h2>🧾 Detalhes Técnicos</h2>
+        <p>
+          O layout utilizado pelos clientes é o layout Benefix, não o da
+          prefeitura. A configuração que define o template de layout da NFS-e
+          fica armazenada em arquivos dentro das pastas da Sisloc e Benefix no
+          servidor:
+        </p>
+        <ul>
+          <li>UserConfiguracaoProjetoEasy</li>
+          <li>UserConfiguracaoProjetoEasy.json++</li>
+          <li>Um arquivo .TXT relacionado ao mesmo nome</li>
+        </ul>
+      </section>
+
+      <section class="solucao">
+        <h2>🛠️ Solução</h2>
+        <ol>
+          <li>
+            Acesse o servidor do cliente onde estão as pastas da Sisloc e
+            Benefix.
+          </li>
+          <li>
+            Localize os arquivos: <code>UserConfiguracaoProjetoEasy</code> e
+            <code>UserConfiguracaoProjetoEasy.json++</code>.
+          </li>
+          <li>
+            Faça uma cópia de segurança desses arquivos antes de qualquer
+            alteração.
+          </li>
+          <li>Abra o arquivo em um editor de texto (como o Bloco de Notas).</li>
+          <li>Localize o campo referente ao template da NFS-e.</li>
+          <li>
+            Substitua o valor <code>'nfse-template-dsf-info++.pdf'</code> por
+            <code>'nfse-template-multiplos-itens.pdf'</code>.
+          </li>
+          <li>Salve o arquivo e reinicie o sistema, se necessário.</li>
+          <li>Peça ao cliente para testar a emissão da nota novamente.</li>
+        </ol>
+        <p class="resultado">
+          ✅ Resultado esperado: o layout da NFS-e passa a exibir corretamente
+          todos os itens da nota, sem sobreposição, mesmo em notas com mais de 5
+          itens.
+        </p>
+      </section>
+
+      <section class="observacoes">
+        <h2>💡 Observações</h2>
+        <ul>
+          <li>
+            Sempre mantenha uma cópia do arquivo original antes de modificar.
+          </li>
+          <li>
+            Um arquivo já ajustado com o template correto está disponível para
+            comparação e referência.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Benefix - Suporte NFS-e | Desenvolvido por Pedro</p>
+    </footer>
+
+    <div>
+      <h2 class="last-of-type">👇🏼 Exemplo do erro</h2>
+      <img src="Erro_Sobreposicao_Itens_Layout_NFSe_Benefix.jpg" />
+    </div>
+
+    <div>
+      <h2 class="last-of-type">
+        👇🏼 Exemplo Correto após alteração dos arquivos
+      </h2>
+      <img src="Itens_Layout_NFSe_Correto.jpg" />
+    </div>
+  </body>
+</html>
